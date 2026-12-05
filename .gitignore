@@ -1,0 +1,12 @@
+/build/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex
+*.synctex.gz
+*.toc
+*.xdv
+.DS_Store
+/main.pdf

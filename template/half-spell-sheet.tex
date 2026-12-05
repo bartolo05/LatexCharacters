@@ -1,0 +1,54 @@
+\newgeometry{left=-0.6cm,right=0cm,top=0cm,bottom=0cm}
+\newpage
+\thispagestyle{empty}
+
+\makebox[\paperwidth][s]{%
+  \psset{xunit=0.75pt,yunit=0.75pt,runit=0.75pt}%
+  %
+  % Draw the sheet without its text entries.
+  \rlap{%
+    \begin{pspicture}(816,1056)
+      \input{template/spell-sheet/header.tex}%
+      \input{template/spell-sheet/outlines.tex}%
+      \input{template/half-spell-sheet/spell-level-headers.tex}%
+      \input{template/half-spell-sheet/spell-slots.tex}%
+      \input{template/half-spell-sheet/template-text.tex}%
+    \end{pspicture}%
+  }%
+  %
+  % Place each entry at the same origin as the PSTricks picture.
+  % player-input.tex uses [l] for spell names and [cc] for the
+  % header fields and slot totals.
+\begingroup
+  % Discard blank lines as well as ordinary spaces between rows.
+  \def\par{\ignorespaces}%
+  \def\SpellInputCenter{cc}%
+  \def\PlaceSpellInput(#1,#2)#3{%
+    \begingroup
+      \setbox0=\hbox{#3}%
+      \rlap{%
+        \kern#1\psxunit\relax
+        \ifx\SpellInputAlignment\SpellInputCenter
+          \kern-.5\wd0\relax
+        \fi
+        \raisebox{\dimexpr#2\psyunit-(\ht0-\dp0)/2\relax}[0pt][0pt]{%
+          \box0%
+        }%
+      }%
+    \endgroup
+    \ignorespaces
+  }%
+  \renewcommand{\rput}[1][]{%
+    \def\SpellInputAlignment{#1}%
+    \PlaceSpellInput
+  }%
+  \ignorespaces
+  \input{template/half-spell-sheet/player-input.tex}%
+\endgroup
+    \ignorespaces
+  %
+  % Reserve the original picture width.
+  \kern816\psxunit\relax
+}%
+
+\restoregeometry

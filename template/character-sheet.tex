@@ -1,0 +1,63 @@
+\newgeometry{left=-0.6cm,right=0cm,top=0cm,bottom=0cm}
+
+\newpage
+
+%\hspace*{-9mm}
+\makebox[\paperwidth][s]{%
+  \thispagestyle{empty}%
+  \psset{xunit=0.75pt,yunit=0.75pt,runit=0.75pt}%
+  \rlap{%
+    \begin{pspicture}(826,1056)
+      \input{template/character-sheet/header.tex}%
+      \input{template/character-sheet/stats.tex}%
+      \input{template/character-sheet/battle-stats.tex}%
+      \input{template/character-sheet/outlines.tex}%
+      \input{template/character-sheet/money-outlines.tex}%
+      \input{template/character-sheet/traits.tex}%
+      \input{template/character-sheet/player-input.tex}%
+      \input{template/character-sheet/proficiency-markers.tex}%
+      \input{template/character-sheet/template-text.tex}%
+    \end{pspicture}%
+  }%
+  
+    % Attacks & Spellcasting: top-left anchor at the original (296,576).
+  \begingroup
+    \setbox0=\hbox{%
+      \parbox{167pt}{%
+        \justify\entryfont
+        \begin{DndTable}{Xll}
+          \tiny\textcolor{tertiary-indicator-color}{\textsf{NAME}} &
+          \tiny\textcolor{tertiary-indicator-color}{\textsf{ATK BONUS}} &
+          \tiny\textcolor{tertiary-indicator-color}{\textsf{DAMAGE/TYPE}}
+          \WeaponsHeld
+        \end{DndTable}\par
+        \smallskip
+        \noindent\textcolor{text-color}{\AttacksAdditionalValue}\par
+      }%
+    }%
+    \rlap{%
+      \kern296\psxunit\relax
+      \raisebox{\dimexpr576\psyunit-\ht0\relax}[0pt][0pt]{%
+        \copy0%
+      }%
+    }%
+  \endgroup%
+  
+  \begingroup
+    \setbox0=\hbox{%
+      \parbox{160pt}{%
+        \normalsize\entryfont\justify
+        \textcolor{text-color}{\FeaturesTraitsValue}\par
+      }%
+    }%
+    \rlap{%
+  \kern541\psxunit\relax
+  \raisebox{\dimexpr542\psyunit-\ht0\relax}[0pt][0pt]{%
+    \copy0%
+  }%
+}%
+  \endgroup
+  \kern816\psxunit\relax
+}%
+
+\restoregeometry

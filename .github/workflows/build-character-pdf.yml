@@ -1,0 +1,59 @@
+name: Build Junior's character sheet
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - main.tex
+      - latexmkrc
+      - .latexmkrc
+      - dndtemplate.sty
+      - 'characters/**'
+      - 'latex/**'
+      - 'template/**'
+      - '.github/workflows/build-character-pdf.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: character-pdf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Compile Junior's sheet
+        shell: bash
+        run: |
+          build_dir=$(mktemp -d)
+          docker run --rm --network none \
+            --user "$(id -u):$(id -g)" \
+            --env HOME=/tmp \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/project,readonly" \
+            --mount "type=bind,source=$build_dir,target=/output" \
+            --workdir /project \
+            texlive/texlive:latest \
+            latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=/output main.tex
+          test -s "$build_dir/main.pdf"
+          install -m 644 "$build_dir/main.pdf" characters/junior.pdf
+
+      - name: Commit the compiled PDF
+        shell: bash
+        run: |
+          git add -- characters/junior.pdf
+          if git diff --cached --quiet -- characters/junior.pdf; then
+            echo "Junior's PDF is already up to date."
+            exit 0
+          fi
+
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Update Junior's character sheet PDF"
+          git push origin "HEAD:$GITHUB_REF"

@@ -1,0 +1,691 @@
+\documentclass[a4paper,openany,oneside,twocolumn]{book}
+
+\usepackage[justified]{dnd}
+\usepackage{ifthen}
+
+\usepackage{dndtemplate}
+\usepackage{bookmark}
+\hypersetup{hidelinks}
+\usepackage{multicol}
+\usepackage{amsmath} 
+\usepackage{graphicx}
+
+\newsavebox{\SpellRowBox}
+
+% Arguments are the original PSTricks x and y coordinates and the slot value.
+\newcommand{\PlaceLinkedSpellRow}[3]{%
+  \sbox{\SpellRowBox}{%
+    \footnotesize\entryfont\textcolor{text-color}{#3}%
+  }%
+  \rlap{%
+    \kern\dimexpr#1\relax
+    \raisebox{\dimexpr#2-(\ht\SpellRowBox-\dp\SpellRowBox)/2\relax}[0pt][0pt]{%
+      \usebox{\SpellRowBox}%
+    }%
+  }%
+}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\definecolor{JuniorSpellPaper}{HTML}{FAF3E2}
+\definecolor{JuniorSpellRule}{HTML}{A77A36}
+
+% Arguments: existing link ID, spell name, compact casting details.
+% Arguments: [school], link ID, spell name, compact casting details.
+\newenvironment{JuniorSpellCard}[4][]{%
+  \begin{tcolorbox}[
+    enhanced,
+    frame hidden,
+    colback=JuniorSpellPaper,
+    sharp corners,
+    boxrule=0pt,
+    boxsep=0pt,
+    left=6pt, right=6pt,
+    top=4pt, bottom=5pt,
+    before skip=6pt, after skip=6pt,overlay={%
+  \draw[JuniorSpellRule,line width=1.6pt,line cap=butt]
+    ([xshift=-1.5pt]frame.north west) --
+    ([xshift= 1.5pt]frame.north east);
+  \draw[JuniorSpellRule,line width=1.6pt,line cap=butt]
+    ([xshift=-1.5pt]frame.south west) --
+    ([xshift= 1.5pt]frame.south east);
+}
+  ]%
+    \subsection*{%
+    \hypertarget{#2}{#3}%
+    \hfill\mbox{\normalfont\small\itshape #1}%
+  }%
+  {\small\itshape #4\par}%
+  \smallskip
+  \noindent\ignorespaces
+}{%
+  \par\end{tcolorbox}%
+}
+
+\usepackage{tikz} % Add only if your preamble doesn't already load it.
+
+\newcommand{\UseBox}{%
+  \tikz[baseline=-0.26em,x=1em,y=1em]{%
+    \draw[line width=0.45pt,line join=round]
+      (0,0.40) -- (0.13,0.13) -- (0.33,0)
+      -- (0.13,-0.13) -- (0,-0.40) -- (-0.13,-0.13)
+      -- (-0.33,0) -- (-0.13,0.13) -- cycle;
+  }%
+}
+
+\newcommand{\AlternateArmorClasses}[2]{%
+  \makebox[0pt][l]{%
+    \hspace{3pt}%
+    \ensuremath{\vcenter{\hbox{%
+      \scriptsize\textcolor{text-color}{\shortstack{#1\\[1pt]#2}}%
+    }}}%
+  }%
+}
+
+\newcommand{\JuniorAlternateAC}{\AlternateArmorClasses{14}{19}}
+
+\setlength\oddsidemargin{\dimexpr(\paperwidth-\textwidth)/2 - 1in\relax}
+\setlength\evensidemargin{\oddsidemargin}
+
+
+% Headline
+\CharacterName{Junior}
+
+% adds only main class and total level to prevent overflow
+\Class{Wizard lvl. 1}
+\Background{Sage}
+\PlayerName{Maître}
+\Race{Orc}
+\Alignment{Neutral Good}
+\XP{0}
+
+% Ability scores
+\StrengthScore{8}
+\DexterityScore{13}
+\ConstitutionScore{16}
+\IntelligenceScore{16}
+\WisdomScore{12}
+\CharismaScore{10}
+
+% Ability modifiers
+\StrengthModifier{-1}
+\DexterityModifier{1}
+\ConstitutionModifier{3}
+\IntelligenceModifier{3}
+\WisdomModifier{1}
+\CharismaModifier{0}
+
+% Saving Throws
+\StrengthSavingThrowModifier{-1}
+\DexteritySavingThrowModifier{1}
+\ConstitutionSavingThrowModifier{3}
+\IntelligenceSavingThrowModifier{5}
+\WisdomSavingThrowModifier{3}
+\CharismaSavingThrowModifier{0}
+
+\AcrobaticsSkillModifier{1}
+\AnimalHandlingSkillModifier{1}
+\ArcanaSkillModifier{5}
+\AthleticsSkillModifier{-1}
+\DeceptionSkillModifier{0}
+\HistorySkillModifier{5}
+\InsightSkillModifier{3}
+\IntimidationSkillModifier{0}
+\InvestigationSkillModifier{5}
+\MedicineSkillModifier{1}
+\NatureSkillModifier{3}
+\PerceptionSkillModifier{1}
+\PerformanceSkillModifier{0}
+\PersuasionSkillModifier{0}
+\ReligionSkillModifier{3}
+\SleightOfHandSkillModifier{1}
+\StealthSkillModifier{1}
+\SurvivalSkillModifier{1}
+
+% Proficiencies
+\SetStrengthProficiency{0}
+\SetDexterityProficiency{0}
+\SetConstitutionProficiency{0}
+\SetIntelligenceProficiency{1}
+\SetWisdomProficiency{1}
+\SetCharismaProficiency{0}
+
+\SetAcrobaticsProficiency{0}
+\SetAnimalHandlingProficiency{0}
+\SetArcanaProficiency{1}
+\SetAthleticsProficiency{0}
+\SetDeceptionProficiency{0}
+\SetHistoryProficiency{1}
+\SetInsightProficiency{1}
+\SetIntimidationProficiency{0}
+\SetInvestigationProficiency{1}
+\SetMedicineProficiency{0}
+\SetNatureProficiency{0}
+\SetPerceptionProficiency{0}
+\SetPerformanceProficiency{0}
+\SetPersuasionProficiency{0}
+\SetReligionProficiency{0}
+\SetSleightOfHandProficiency{0}
+\SetStealthProficiency{0}
+\SetSurvivalProficiency{0}
+
+\Inspiration{}
+\Proficiency{2}
+\Perception{11}
+
+\ArmorClass{11}
+\Initiative{1}
+\Speed{30}
+\MaxHitPoints{9}
+
+\MaxHitDice{1d6}
+\CurrentHitDice{1d6}
+
+\CP{}
+\SP{}
+\GP{}
+\EP{}
+\PP{}
+
+\AddWeapon{Quarterstaff}{+1}{1d6-1 bludgeoning}
+\AddWeapon{Fire Bolt}{+5}{1d10 fire}
+
+\AttacksAdditional{%
+  Quarterstaff: 1d8-1 bludgeoning with two hands.\\
+  \hyperlink{spell-fire-bolt}{Fire Bolt}: 120 ft.\\
+  \hyperlink{spell-magic-missile}{Magic Missile}: 120 ft.,
+  3 darts, 1d4+1 force each. No attack roll.%
+}
+
+\OtherProficienciesLanguages{%
+  Common, Orcish, Dwarvish, Draconic\\
+  Daggers, darts, slings, quarterstaffs, light crossbows%
+}
+
+
+\Equipment{Quarterstaff; Scholar's Pack; oversized blue spellbook;
+	crystal bookmark (arcane focus, gift from Uncle Phil);
+	Sage gear: black ink, quill, small knife, letter from a deceased
+	scholar, common clothes, coin pouch.}
+
+\PersonalityTraits{I love listening to strangers and finding out what
+  they know. I usually think of a dozen questions and keep every one
+  of them to myself.}
+
+\Ideals{Knowledge is worth sharing, especially when it can help someone.}
+
+\Bonds{I've never been beyond the clan's lands. Everything I know of
+  the world outside comes from books and passing strangers. I want
+  my clan to be proud of me. I just wish they cared half as much
+  about what I've learned as they do about how well I fight.}
+
+\Flaws{When danger comes, my first instinct is to hide. When something
+  sparks my curiosity, I forget to be careful.}
+
+
+\FeaturesTraits{%
+  \begin{itemize}
+    \setlength{\topsep}{0pt}%
+    \setlength{\itemsep}{2pt}%
+    \setlength{\parsep}{0pt}%
+    \item \hyperlink{feature-arcane-recovery}{Arcane Recovery}~\UseBox.
+        Once per day, recover [lvl/2] spell slot lvls after a short rest.
+    \item \hyperlink{feature-ritual-casting}{{Ritual Casting}}.
+      Cast ritual spells from your spellbook, even if unprepared.
+    \item \hyperlink{spell-mage-armor}{{Mage Armor}}.
+      AC 14 while the spell is active.
+    \item \hyperlink{feature-researcher}{Researcher}.
+        Usually know where or from whom to learn unfamiliar lore.
+    \item \hyperlink{orc-darkvision}{Darkvision}. 60 ft.
+    \item \hyperlink{orc-adrenaline-rush}{Adrenaline Rush}~\UseBox\,\UseBox.
+        Bonus-action Dash and 2 temporary HP. Reset both boxes on a long rest.
+    \item \hyperlink{orc-powerful-build}{Powerful Build}.
+        Count as Large for carrying, pushing, dragging, and lifting.
+    \item \hyperlink{orc-relentless-endurance}{Relentless Endurance}~\UseBox.
+        When reduced to 0 HP without being killed outright, drop to
+        1 HP instead. Reset on a long rest.
+  \end{itemize}%
+}
+
+% Appearance
+
+\Age{}
+\Height{}
+\Weight{}
+\Eyes{}
+\Skin{}
+\Hair{}
+
+% background
+
+\CharacterAppearance{}
+\AdditionalFeaturesAndTraits{}
+
+\Characterbackground{}
+
+\Treasure{}
+
+\AlliesAndOrganizations{}
+
+\OrganizationName{}
+
+%Magic
+\SpellcastingClass{Wizard}
+\SpellcastingAbility{Int}
+\SpellSaveDC{13}
+\SpellAttackBonus{+5}
+
+\FirstLevelSpellSlotsTotal{2}
+\SecondLevelSpellSlotsTotal{}
+\ThirdLevelSpellSlotsTotal{}
+
+\begin{document}
+	\newgeometry{left=0cm,right=0cm,top=0cm,bottom=0cm}
+	\onecolumn
+	
+	% CHARACTER PAGE
+	\pdfbookmark[0]{Character Sheet}{Character Sheet}
+	\rendercharactersheet
+	
+	% BACKSTORY PAGE
+	%\pdfbookmark[0]{Background Sheet}{Background Sheet}
+	%\renderbackgroundsheet
+	
+	% SPELLCASTING PAGE
+	\pdfbookmark[0]{Spellcasting Sheet}{Spellcasting Sheet}
+\CantripSlotA{\hyperlink{spell-mage-hand}{Mage Hand}}
+\CantripSlotB{\hyperlink{spell-minor-illusion}{Minor Illusion}}
+\CantripSlotC{\hyperlink{spell-fire-bolt}{Fire Bolt}}
+
+\FirstLevelSpellSlotA{\hyperlink{spell-mage-armor}{Mage Armor}}
+	\FirstLevelSpellSlotAPrepared{True}
+\FirstLevelSpellSlotB{\hyperlink{spell-shield}{Shield}}
+	\FirstLevelSpellSlotBPrepared{True}
+\FirstLevelSpellSlotC{\hyperlink{spell-magic-missile}{Magic Missile}}
+	\FirstLevelSpellSlotCPrepared{True}
+\FirstLevelSpellSlotD{\hyperlink{spell-silvery-barbs}{Silvery Barbs}}
+	\FirstLevelSpellSlotDPrepared{True}
+\FirstLevelSpellSlotE{\hyperlink{spell-detect-magic}{Detect Magic (R)}}
+\FirstLevelSpellSlotF{\hyperlink{spell-identify}{Identify (R)}}
+	\FirstLevelSpellSlotG{}
+	\FirstLevelSpellSlotGPrepared{False}
+	\FirstLevelSpellSlotH{}
+	\FirstLevelSpellSlotI{}
+	\FirstLevelSpellSlotIPrepared{False}
+	\FirstLevelSpellSlotJ{}
+	\FirstLevelSpellSlotK{}
+	\FirstLevelSpellSlotKPrepared{False}
+	\FirstLevelSpellSlotL{}
+	\FirstLevelSpellSlotLPrepared{False}
+	\FirstLevelSpellSlotM{}
+	\FirstLevelSpellSlotN{}
+	\FirstLevelSpellSlotO{}
+	\FirstLevelSpellSlotP{}
+	\FirstLevelSpellSlotQ{}
+	\FirstLevelSpellSlotR{}
+	\FirstLevelSpellSlotS{}
+	
+	\SecondLevelSpellSlotA{}
+	\SecondLevelSpellSlotB{}
+	\SecondLevelSpellSlotC{}
+	\SecondLevelSpellSlotD{}
+	\SecondLevelSpellSlotDPrepared{False}
+	\SecondLevelSpellSlotE{}
+	\SecondLevelSpellSlotF{}
+	\SecondLevelSpellSlotG{}
+	\SecondLevelSpellSlotH{}
+	\SecondLevelSpellSlotI{}
+	\SecondLevelSpellSlotJ{}
+	\SecondLevelSpellSlotK{}
+	\SecondLevelSpellSlotL{}
+	\SecondLevelSpellSlotLPrepared{False}
+	\SecondLevelSpellSlotM{}
+	\SecondLevelSpellSlotMPrepared{False}
+	\SecondLevelSpellSlotN{}
+	\SecondLevelSpellSlotO{}
+	\SecondLevelSpellSlotP{}
+	\SecondLevelSpellSlotQ{}
+	\SecondLevelSpellSlotQPrepared{False}
+	\SecondLevelSpellSlotR{}
+	\SecondLevelSpellSlotS{}
+	
+	\ThirdLevelSpellSlotA{}
+	\ThirdLevelSpellSlotB{}
+	\ThirdLevelSpellSlotBPrepared{False}
+	\ThirdLevelSpellSlotC{}
+	\ThirdLevelSpellSlotD{}
+	\ThirdLevelSpellSlotE{}
+	\ThirdLevelSpellSlotEPrepared{False}
+	\ThirdLevelSpellSlotF{}
+	\ThirdLevelSpellSlotG{}
+	\ThirdLevelSpellSlotH{}
+	\ThirdLevelSpellSlotI{}
+	\ThirdLevelSpellSlotIPrepared{False}
+	\ThirdLevelSpellSlotJ{}
+	\ThirdLevelSpellSlotK{}
+	\ThirdLevelSpellSlotL{}
+	\ThirdLevelSpellSlotM{}
+	\ThirdLevelSpellSlotN{}
+	\ThirdLevelSpellSlotO{}
+	\ThirdLevelSpellSlotP{}
+	\ThirdLevelSpellSlotQ{}
+	\ThirdLevelSpellSlotR{}
+	\ThirdLevelSpellSlotS{}
+	
+\renderhalfspellsheet
+
+\restoregeometry
+\onecolumn
+
+\chapter*{Features, Spellbook and Spells}
+\pdfbookmark[0]{Features, Spellbook and Spells}{wizard-reference}
+\section*{Wizard Progression}
+\pdfbookmark[0]{Wizard Progression}{wizard-progression}
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+
+\begin{DndTable}{ccXc ccc ccc ccc}
+  Level & PB & Features & Cantrips
+    & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+ 1 & +2 & Spellcasting, Arcane Recovery & 3 & 2 & -- & -- & -- & -- & -- & -- & -- & -- \\
+ 2 & +2 & Arcane Tradition            & 3 & 3 & -- & -- & -- & -- & -- & -- & -- & -- \\
+ 3 & +2 &                             & 3 & 4 &  2 & -- & -- & -- & -- & -- & -- & -- \\
+ 4 & +2 & Ability Score Improvement   & 4 & 4 &  3 & -- & -- & -- & -- & -- & -- & -- \\
+ 5 & +3 &                             & 4 & 4 &  3 &  2 & -- & -- & -- & -- & -- & -- \\
+ 6 & +3 & Arcane Tradition feature    & 4 & 4 &  3 &  3 & -- & -- & -- & -- & -- & -- \\
+ 7 & +3 &                             & 4 & 4 &  3 &  3 &  1 & -- & -- & -- & -- & -- \\
+ 8 & +3 & Ability Score Improvement   & 4 & 4 &  3 &  3 &  2 & -- & -- & -- & -- & -- \\
+ 9 & +4 &                             & 4 & 4 &  3 &  3 &  3 &  1 & -- & -- & -- & -- \\
+10 & +4 & Arcane Tradition feature    & 5 & 4 &  3 &  3 &  3 &  2 & -- & -- & -- & -- \\
+11 & +4 &                             & 5 & 4 &  3 &  3 &  3 &  2 &  1 & -- & -- & -- \\
+12 & +4 & Ability Score Improvement   & 5 & 4 &  3 &  3 &  3 &  2 &  1 & -- & -- & -- \\
+13 & +5 &                             & 5 & 4 &  3 &  3 &  3 &  2 &  1 &  1 & -- & -- \\
+14 & +5 & Arcane Tradition feature    & 5 & 4 &  3 &  3 &  3 &  2 &  1 &  1 & -- & -- \\
+15 & +5 &                             & 5 & 4 &  3 &  3 &  3 &  2 &  1 &  1 &  1 & -- \\
+16 & +5 & Ability Score Improvement   & 5 & 4 &  3 &  3 &  3 &  2 &  1 &  1 &  1 & -- \\
+17 & +6 &                             & 5 & 4 &  3 &  3 &  3 &  2 &  1 &  1 &  1 &  1 \\
+18 & +6 & Spell Mastery               & 5 & 4 &  3 &  3 &  3 &  3 &  1 &  1 &  1 &  1 \\
+19 & +6 & Ability Score Improvement   & 5 & 4 &  3 &  3 &  3 &  3 &  2 &  1 &  1 &  1 \\
+20 & +6 & Signature Spells            & 5 & 4 &  3 &  3 &  3 &  3 &  2 &  2 &  1 &  1 
+\end{DndTable}
+
+\endgroup
+
+
+\begin{multicols}{2}
+\section*{Wizard Features}
+
+\subsection*{\hypertarget{feature-arcane-recovery}{Arcane Recovery}}
+Once per day, when you finish a short rest, you can recover expended
+spell slots whose total levels add up to at most half your wizard
+level, rounded up. Each recovered slot must be 5th level or lower.
+At level 1, this recovers one 1st-level slot.
+
+\subsection*{\hypertarget{feature-ritual-casting}{Ritual Casting}}
+You can cast a wizard spell as a ritual if it has the ritual tag and
+is in your spellbook, even if it is unprepared. Ritual casting adds
+10 minutes, uses no spell slot, and still requires the spell's components.
+
+\section*{Spellbook and Arcane Focus}
+
+The oversized blue spellbook holds your wizard spells. The crystal
+bookmark, a gift from your uncle, serves as your arcane focus.
+
+\section*{Cantrips}
+
+\begin{JuniorSpellCard}[Conjuration]{spell-mage-hand}{Mage Hand}
+  {1 action, 30 ft., V/S, 1 minute.}
+
+Create a spectral hand. Use your action to move it up to 30 ft.\ and
+manipulate an object, open an unlocked door or container, move an item
+into or out of an open container, or pour out a vial. It vanishes if
+it gets more than 30 ft.\ from you. It can carry up to 10 lb., and
+cannot attack or activate magic items.
+
+\end{JuniorSpellCard}
+
+\begin{JuniorSpellCard}[Illusion]{spell-minor-illusion}{Minor Illusion}
+  {1 action, 30 ft., S/M (a bit of fleece), 1 minute.}
+
+Create a sound or an image of an object that fits in a 5-ft.\ cube.
+The image produces no sound or other sensory effects, and touching
+it reveals the illusion. A creature can use its action to examine
+the illusion with an Intelligence (Investigation) check against your
+spell save DC. On a success, it recognizes the illusion, which then
+appears faint to it.
+
+\end{JuniorSpellCard}
+
+\begin{JuniorSpellCard}[Evocation]{spell-fire-bolt}{Fire Bolt}
+  {1 action, 120 ft., V/S, instantaneous.}
+
+Make a ranged spell attack against a creature or object. On a hit,
+deal 1d10 fire damage. A flammable object hit by the spell ignites
+if nobody is wearing or carrying it. Damage increases to 2d10 at
+level 5, 3d10 at level 11, and 4d10 at level 17.
+
+\end{JuniorSpellCard}
+
+\section*{1st-Level Spells}
+
+\begin{JuniorSpellCard}[Abjuration]{spell-mage-armor}{Mage Armor}
+  {1 action, touch, V/S/M (cured leather), 8 hours.}
+
+Touch a willing unarmored creature. Its base AC becomes
+$13 + \text{Dexterity modifier}$, which gives you AC 14. The spell
+ends if the target puts on armor or if you dismiss it as an action.
+
+\end{JuniorSpellCard}
+
+\begin{JuniorSpellCard}[Abjuration]{spell-shield}{Shield}
+  {1 reaction, self, V/S, until the start of your next turn.}
+
+Cast when an attack hits you or when Magic Missile targets you.
+Gain +5 AC through the start of your next turn, including against
+the triggering attack, and take no damage from Magic Missile
+while Shield lasts.
+
+\end{JuniorSpellCard}
+
+\begin{JuniorSpellCard}[Evocation]{spell-magic-missile}{Magic Missile}
+  {1 action, 120 ft., V/S, instantaneous.}
+
+Create three darts. Each automatically deals $1\mathrm{d}4+1$
+force damage to a creature you can see within range. Assign the
+darts to one or several creatures. They strike simultaneously.
+Add one dart per slot level above 1st.
+
+\end{JuniorSpellCard}
+
+\begin{JuniorSpellCard}[Enchantment]{spell-silvery-barbs}{Silvery Barbs}
+  {1 reaction, 60 ft., V, instantaneous.}
+
+When a creature you can see within range succeeds on an attack,
+check, or saving throw, force it to reroll the d20 and take the
+lower result. You can then pick another creature you can see within
+range, including yourself. It gains advantage on its next attack,
+check, or save within 1 minute. A creature can benefit from only
+one casting of this spell at a time.
+
+\end{JuniorSpellCard}
+
+\begin{JuniorSpellCard}[Divination]{spell-detect-magic}{Detect Magic}
+  {1 action or ritual, self, V/S, concentration up to 10 minutes.}
+
+Sense active magic within 30 ft. If you sense magic, you can use
+an action to see an aura around a visible magical creature or
+object and learn its school of magic, if any. The spell is blocked
+by 1 ft.\ of stone, 1 in.\ of common metal, a thin sheet of lead,
+or 3 ft.\ of wood or dirt.
+
+\end{JuniorSpellCard}
+
+\begin{JuniorSpellCard}[Divination]{spell-identify}{Identify}
+  {1 minute or ritual, touch, V/S/M (100 gp pearl and owl feather),
+   instantaneous.}
+
+Touch one object throughout the casting. Learn its magical
+properties, how to use them, whether it requires attunement,
+and how many charges it has. You also learn what spells affect
+it and what spell created it, if applicable. If you touch a
+creature instead, learn what spells are affecting it.
+
+\end{JuniorSpellCard}
+
+\section*{Sage Feature}
+
+\subsection*{\hypertarget{feature-researcher}{Researcher}}
+When you don't know a piece of lore, you often know where to look
+or whom to ask. Some information may be hard to reach or lost.
+
+\section*{Orc Traits}
+\emph{Mordenkainen Presents: Monsters of the Multiverse}
+
+\subsection*{\hypertarget{orc-darkvision}{Darkvision}}
+Within 60 ft., dim light looks bright and darkness looks dim.
+In darkness, you see only shades of gray.
+
+\subsection*{\hypertarget{orc-adrenaline-rush}{Adrenaline Rush}}
+Take the Dash action as a bonus action and gain temporary hit
+points equal to your proficiency bonus. You can use this trait
+a number of times equal to your proficiency bonus, and you regain
+all uses when you finish a long rest. At level 1, that means two
+uses, each granting 2 temporary HP.
+
+\subsection*{\hypertarget{orc-powerful-build}{Powerful Build}}
+For carrying capacity and for how much you can push, drag, or lift,
+treat your size as one category larger.
+
+\subsection*{\hypertarget{orc-relentless-endurance}{Relentless Endurance}}
+If damage would reduce you to 0 HP without killing you outright,
+you can drop to 1 HP instead. This trait recharges when you finish
+a long rest.
+
+
+\end{multicols}
+
+\chapter*{Background and Appearance}
+\pdfbookmark[0]{Background and Appearance}{wizard-background}
+
+\begin{multicols}{2}
+
+\section*{Appearance}
+
+{\centering
+  \includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]
+    {characters/images/Junior.png}\par
+}
+
+\section*{Life in the Clan}
+
+Junior is small for an orc and timid around danger. When trouble
+starts, he tends to get behind someone bigger and braver while he
+works out what to do. He likes finding ways to solve a problem
+without anyone getting hurt. Given the choice, he would spend an
+afternoon reading or practising magic before he would spend it
+learning to fight.
+
+Until he set out on his coming-of-age quest, Junior had never
+travelled beyond the clan's lands. Everything he knew about the
+wider world came from books, stories told by his family, and
+strangers passing through. He loves listening to strangers. He
+often thinks of a dozen questions while they talk and keeps every
+one to himself.
+
+Loyalty to the clan matters deeply to the people who raised him.
+Junior wants them to be proud of him, but most of them judge him
+by his strength and fighting skills. He is the only one drawn
+to books and study in the way he is, and he wishes the clan took
+as much interest in what he has learned as they did in what he can
+do with a weapon. He has spent his whole life hoping to earn their
+approval. It has never occurred to him that he might feel more at
+home somewhere else.
+
+\section*{Family and Clan}
+
+{\centering
+  \includegraphics[width=\linewidth]{characters/images/JuniorFamily.png}\par
+  \small\itshape Junior with his mother, father, uncle, and the nephew.\par
+}
+\medskip
+\section*{His Father}
+
+Junior's father was a renowned adventurer. He wants his son to
+become a warrior who can hold his own in a fight, and he is ashamed
+of how readily Junior backs away from one. He often compares Junior
+to Jr's nephew, Bash, even though the nephew is a little younger. The
+nephew is strong, quick to violence, and exactly the sort of son
+Junior's father wishes he had.
+
+His father still believes Junior might make something of himself
+on the road, though he is close to giving up on him. He hopes the
+rite of passage will give Junior a chance to prove himself.
+
+\subsection*{His Mother, Yanka}
+
+Junior gets along better with his mother than with his father.
+His relationship with her and the time he spends with his uncle
+are among the times that matter most to him within the clan.
+
+\subsection*{His Uncle, Phill}
+
+His uncle used to adventure alongside his father. Where his father
+was ready to fight, Phill was more inclined to look a situation
+over and see whether there was a way through it without bloodshed.
+He encourages Junior's interest in magic by giving him books and
+arcane objects to study. One of those gifts is the crystal bookmark
+Junior now uses as his arcane focus.
+
+\subsection*{The Nephew, Bash}
+
+Bash knows how much Junior's father admires him. Around
+adults, he mostly keeps his bullying to the occasional jab. Once
+he gets Junior alone, he grows crueler and is willing to use his
+strength and size advantage to intimidate him. Junior's father sees a younger boy who
+already knows how to fight. Although Bash bullies every kid in the Clan, his favourite target is Junior.
+
+Bash is a little younger than Junior and will soon be sent
+on his own rite of passage. Junior has spent years hearing how
+much more bash can do. Now they will both have a journey
+for his father to compare.
+
+\subsection*{The Shaman}
+
+The clan's shaman is also its healer, midwife, and sage. The clan
+quietly honours her for the work she does. Most people pay little
+attention to what she has to say until someone is hurt or a child
+is about to be born. She does her duty to the clan and is always
+glad when Junior comes to learn something new.
+
+His father trusts her to heal members of the clan and pays little
+heed to her advice about keeping the peace. He limits how much
+time Junior can spend with her because he fears her influence
+will make his son too reluctant to fight.
+
+\section*{The Blue Book}
+
+Junior carries an oversized, weathered blue book and often holds it
+close to his chest. It serves as his spellbook and holds nearly
+everything he has managed to learn about the wider world. He records
+spells, bits of history, accounts of faraway places, and stories told
+by his father and uncles. His uncle's crystal bookmark keeps his place.
+
+\section*{The Rite of Passage}
+
+The rite of passage is the clan's coming-of-age ritual. Junior
+has been sent beyond the clan's lands on a quest. When he returns
+having completed it, the clan will recognise him as an adult.
+His father hopes the journey will toughen him and give him a
+chance to prove himself as an adventurer.
+
+Junior wants to come back with a story that will make his clan
+proud. He is frightened of what might happen once he leaves
+familiar ground, but he is also keen to see the places he has
+only read about and hear what people there have to say. For the
+first time, he will have stories of his own to put in the blue book.
+\end{multicols}
+
+\end{document}
+
