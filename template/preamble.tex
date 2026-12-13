@@ -1,0 +1,89 @@
+\usepackage[justified]{dnd}
+\usepackage{ifthen}
+\usepackage{dndtemplate}
+\usepackage{bookmark}
+\hypersetup{hidelinks}
+
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{tikz}
+
+\newsavebox{\SpellRowBox}
+
+% Arguments: PSTricks x and y coordinates, then the slot value.
+\newcommand{\PlaceLinkedSpellRow}[3]{%
+  \sbox{\SpellRowBox}{%
+    \footnotesize\entryfont\textcolor{text-color}{#3}%
+  }%
+  \rlap{%
+    \kern\dimexpr#1\relax
+    \raisebox{\dimexpr#2-(\ht\SpellRowBox-\dp\SpellRowBox)/2\relax}[0pt][0pt]{%
+      \usebox{\SpellRowBox}%
+    }%
+  }%
+}
+
+\definecolor{CharacterSpellPaper}{HTML}{FAF3E2}
+\definecolor{CharacterSpellRule}{HTML}{A77A36}
+
+% Arguments: [school], link ID, spell name, compact casting details.
+\newenvironment{CharacterSpellCard}[4][]{%
+  \begin{tcolorbox}[
+    enhanced,
+    frame hidden,
+    colback=CharacterSpellPaper,
+    sharp corners,
+    boxrule=0pt,
+    boxsep=0pt,
+    left=6pt, right=6pt,
+    top=4pt, bottom=5pt,
+    before skip=6pt, after skip=6pt,
+    overlay={%
+      \draw[CharacterSpellRule,line width=1.6pt,line cap=butt]
+        ([xshift=-1.5pt]frame.north west) --
+        ([xshift= 1.5pt]frame.north east);
+      \draw[CharacterSpellRule,line width=1.6pt,line cap=butt]
+        ([xshift=-1.5pt]frame.south west) --
+        ([xshift= 1.5pt]frame.south east);
+    }
+  ]%
+  \subsection*{%
+    \hypertarget{#2}{#3}%
+    \hfill\mbox{\normalfont\small\itshape #1}%
+  }%
+  {\small\itshape #4\par}%
+  \smallskip
+  \noindent\ignorespaces
+}{%
+  \par\end{tcolorbox}%
+}
+
+\newcommand{\UseBox}{%
+  \tikz[baseline=-0.26em,x=1em,y=1em]{%
+    \draw[line width=0.45pt,line join=round]
+      (0,0.40) -- (0.13,0.13) -- (0.33,0)
+      -- (0.13,-0.13) -- (0,-0.40) -- (-0.13,-0.13)
+      -- (-0.33,0) -- (-0.13,0.13) -- cycle;
+  }%
+}
+
+\newcommand{\AlternateArmorClasses}[2]{%
+  \makebox[0pt][l]{%
+    \hspace{3pt}%
+    \ensuremath{\vcenter{\hbox{%
+      \scriptsize\textcolor{text-color}{\shortstack{#1\\[1pt]#2}}%
+    }}}%
+  }%
+}
+
+% Empty by default. A character can set two alternate AC values.
+\newcommand{\CharacterAlternateAC}{}
+\newcommand{\SetAlternateArmorClasses}[2]{%
+  \renewcommand{\CharacterAlternateAC}{\AlternateArmorClasses{#1}{#2}}%
+}
+
+\setlength\oddsidemargin{\dimexpr(\paperwidth-\textwidth)/2 - 1in\relax}
+\setlength\evensidemargin{\oddsidemargin}
