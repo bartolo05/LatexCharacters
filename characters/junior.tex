@@ -1,92 +1,4 @@
-\documentclass[a4paper,openany,oneside,twocolumn]{book}
-
-\usepackage[justified]{dnd}
-\usepackage{ifthen}
-
-\usepackage{dndtemplate}
-\usepackage{bookmark}
-\hypersetup{hidelinks}
-\usepackage{multicol}
-\usepackage{amsmath} 
-\usepackage{graphicx}
-
-\newsavebox{\SpellRowBox}
-
-% Arguments are the original PSTricks x and y coordinates and the slot value.
-\newcommand{\PlaceLinkedSpellRow}[3]{%
-  \sbox{\SpellRowBox}{%
-    \footnotesize\entryfont\textcolor{text-color}{#3}%
-  }%
-  \rlap{%
-    \kern\dimexpr#1\relax
-    \raisebox{\dimexpr#2-(\ht\SpellRowBox-\dp\SpellRowBox)/2\relax}[0pt][0pt]{%
-      \usebox{\SpellRowBox}%
-    }%
-  }%
-}
-
-\usepackage{tcolorbox}
-\tcbuselibrary{skins}
-
-\definecolor{JuniorSpellPaper}{HTML}{FAF3E2}
-\definecolor{JuniorSpellRule}{HTML}{A77A36}
-
-% Arguments: existing link ID, spell name, compact casting details.
-% Arguments: [school], link ID, spell name, compact casting details.
-\newenvironment{JuniorSpellCard}[4][]{%
-  \begin{tcolorbox}[
-    enhanced,
-    frame hidden,
-    colback=JuniorSpellPaper,
-    sharp corners,
-    boxrule=0pt,
-    boxsep=0pt,
-    left=6pt, right=6pt,
-    top=4pt, bottom=5pt,
-    before skip=6pt, after skip=6pt,overlay={%
-  \draw[JuniorSpellRule,line width=1.6pt,line cap=butt]
-    ([xshift=-1.5pt]frame.north west) --
-    ([xshift= 1.5pt]frame.north east);
-  \draw[JuniorSpellRule,line width=1.6pt,line cap=butt]
-    ([xshift=-1.5pt]frame.south west) --
-    ([xshift= 1.5pt]frame.south east);
-}
-  ]%
-    \subsection*{%
-    \hypertarget{#2}{#3}%
-    \hfill\mbox{\normalfont\small\itshape #1}%
-  }%
-  {\small\itshape #4\par}%
-  \smallskip
-  \noindent\ignorespaces
-}{%
-  \par\end{tcolorbox}%
-}
-
-\usepackage{tikz} % Add only if your preamble doesn't already load it.
-
-\newcommand{\UseBox}{%
-  \tikz[baseline=-0.26em,x=1em,y=1em]{%
-    \draw[line width=0.45pt,line join=round]
-      (0,0.40) -- (0.13,0.13) -- (0.33,0)
-      -- (0.13,-0.13) -- (0,-0.40) -- (-0.13,-0.13)
-      -- (-0.33,0) -- (-0.13,0.13) -- cycle;
-  }%
-}
-
-\newcommand{\AlternateArmorClasses}[2]{%
-  \makebox[0pt][l]{%
-    \hspace{3pt}%
-    \ensuremath{\vcenter{\hbox{%
-      \scriptsize\textcolor{text-color}{\shortstack{#1\\[1pt]#2}}%
-    }}}%
-  }%
-}
-
-\newcommand{\JuniorAlternateAC}{\AlternateArmorClasses{14}{19}}
-
-\setlength\oddsidemargin{\dimexpr(\paperwidth-\textwidth)/2 - 1in\relax}
-\setlength\evensidemargin{\oddsidemargin}
+%\documentclass[a4paper,openany,oneside,twocolumn]{book}
 
 
 % Headline
@@ -175,6 +87,7 @@
 \Perception{11}
 
 \ArmorClass{11}
+\SetAlternateArmorClasses{14}{19}
 \Initiative{1}
 \Speed{30}
 \MaxHitPoints{9}
@@ -424,9 +337,8 @@ level, rounded up. Each recovered slot must be 5th level or lower.
 At level 1, this recovers one 1st-level slot.
 
 \subsection*{\hypertarget{feature-ritual-casting}{Ritual Casting}}
-You can cast a wizard spell as a ritual if it has the ritual tag and
-is in your spellbook, even if it is unprepared. Ritual casting adds
-10 minutes, uses no spell slot, and still requires the spell's components.
+You can cast a wizard spell as a ritual if that spell has the ritual tag and you have the spell in your spellbook. 
+You don't need to have the spell prepared.
 
 \section*{Spellbook and Arcane Focus}
 
@@ -435,7 +347,7 @@ bookmark, a gift from your uncle, serves as your arcane focus.
 
 \section*{Cantrips}
 
-\begin{JuniorSpellCard}[Conjuration]{spell-mage-hand}{Mage Hand}
+\begin{CharacterSpellCard}[Conjuration]{spell-mage-hand}{Mage Hand}
   {1 action, 30 ft., V/S, 1 minute.}
 
 Create a spectral hand. Use your action to move it up to 30 ft.\ and
@@ -444,9 +356,9 @@ into or out of an open container, or pour out a vial. It vanishes if
 it gets more than 30 ft.\ from you. It can carry up to 10 lb., and
 cannot attack or activate magic items.
 
-\end{JuniorSpellCard}
+\end{CharacterSpellCard}
 
-\begin{JuniorSpellCard}[Illusion]{spell-minor-illusion}{Minor Illusion}
+\begin{CharacterSpellCard}[Illusion]{spell-minor-illusion}{Minor Illusion}
   {1 action, 30 ft., S/M (a bit of fleece), 1 minute.}
 
 Create a sound or an image of an object that fits in a 5-ft.\ cube.
@@ -456,9 +368,9 @@ the illusion with an Intelligence (Investigation) check against your
 spell save DC. On a success, it recognizes the illusion, which then
 appears faint to it.
 
-\end{JuniorSpellCard}
+\end{CharacterSpellCard}
 
-\begin{JuniorSpellCard}[Evocation]{spell-fire-bolt}{Fire Bolt}
+\begin{CharacterSpellCard}[Evocation]{spell-fire-bolt}{Fire Bolt}
   {1 action, 120 ft., V/S, instantaneous.}
 
 Make a ranged spell attack against a creature or object. On a hit,
@@ -466,20 +378,20 @@ deal 1d10 fire damage. A flammable object hit by the spell ignites
 if nobody is wearing or carrying it. Damage increases to 2d10 at
 level 5, 3d10 at level 11, and 4d10 at level 17.
 
-\end{JuniorSpellCard}
+\end{CharacterSpellCard}
 
 \section*{1st-Level Spells}
 
-\begin{JuniorSpellCard}[Abjuration]{spell-mage-armor}{Mage Armor}
+\begin{CharacterSpellCard}[Abjuration]{spell-mage-armor}{Mage Armor}
   {1 action, touch, V/S/M (cured leather), 8 hours.}
 
 Touch a willing unarmored creature. Its base AC becomes
 $13 + \text{Dexterity modifier}$, which gives you AC 14. The spell
 ends if the target puts on armor or if you dismiss it as an action.
 
-\end{JuniorSpellCard}
+\end{CharacterSpellCard}
 
-\begin{JuniorSpellCard}[Abjuration]{spell-shield}{Shield}
+\begin{CharacterSpellCard}[Abjuration]{spell-shield}{Shield}
   {1 reaction, self, V/S, until the start of your next turn.}
 
 Cast when an attack hits you or when Magic Missile targets you.
@@ -487,9 +399,9 @@ Gain +5 AC through the start of your next turn, including against
 the triggering attack, and take no damage from Magic Missile
 while Shield lasts.
 
-\end{JuniorSpellCard}
+\end{CharacterSpellCard}
 
-\begin{JuniorSpellCard}[Evocation]{spell-magic-missile}{Magic Missile}
+\begin{CharacterSpellCard}[Evocation]{spell-magic-missile}{Magic Missile}
   {1 action, 120 ft., V/S, instantaneous.}
 
 Create three darts. Each automatically deals $1\mathrm{d}4+1$
@@ -497,9 +409,9 @@ force damage to a creature you can see within range. Assign the
 darts to one or several creatures. They strike simultaneously.
 Add one dart per slot level above 1st.
 
-\end{JuniorSpellCard}
+\end{CharacterSpellCard}
 
-\begin{JuniorSpellCard}[Enchantment]{spell-silvery-barbs}{Silvery Barbs}
+\begin{CharacterSpellCard}[Enchantment]{spell-silvery-barbs}{Silvery Barbs}
   {1 reaction, 60 ft., V, instantaneous.}
 
 When a creature you can see within range succeeds on an attack,
@@ -509,9 +421,9 @@ range, including yourself. It gains advantage on its next attack,
 check, or save within 1 minute. A creature can benefit from only
 one casting of this spell at a time.
 
-\end{JuniorSpellCard}
+\end{CharacterSpellCard}
 
-\begin{JuniorSpellCard}[Divination]{spell-detect-magic}{Detect Magic}
+\begin{CharacterSpellCard}[Divination]{spell-detect-magic}{Detect Magic}
   {1 action or ritual, self, V/S, concentration up to 10 minutes.}
 
 Sense active magic within 30 ft. If you sense magic, you can use
@@ -520,9 +432,9 @@ object and learn its school of magic, if any. The spell is blocked
 by 1 ft.\ of stone, 1 in.\ of common metal, a thin sheet of lead,
 or 3 ft.\ of wood or dirt.
 
-\end{JuniorSpellCard}
+\end{CharacterSpellCard}
 
-\begin{JuniorSpellCard}[Divination]{spell-identify}{Identify}
+\begin{CharacterSpellCard}[Divination]{spell-identify}{Identify}
   {1 minute or ritual, touch, V/S/M (100 gp pearl and owl feather),
    instantaneous.}
 
@@ -532,7 +444,7 @@ and how many charges it has. You also learn what spells affect
 it and what spell created it, if applicable. If you touch a
 creature instead, learn what spells are affecting it.
 
-\end{JuniorSpellCard}
+\end{CharacterSpellCard}
 
 \section*{Sage Feature}
 
