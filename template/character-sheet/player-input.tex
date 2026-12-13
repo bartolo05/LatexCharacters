@@ -71,8 +71,15 @@
 \rput[cc](451.42132215,783.32600593){\footnotesize \entryfont \textcolor{text-color}{\MaxHitPointsValue}}
 \rput[cc](407.99998987,752.58358106){\LARGE \entryfont \textcolor{text-color}{\CurrentHitPointsValue}}
 \rput[cc](407.99998987,684.10878302){\LARGE \entryfont \textcolor{text-color}{\TemporaryHitPointsValue}}
-\rput[cc](362.57465764,622.54787662){\footnotesize \entryfont \textcolor{text-color}{\MaxHitDiceValue}}
-\rput[cc](350.73265790,600.18398492){\LARGE \entryfont \textcolor{text-color}{\CurrentHitDiceValue}}
+\rput[cc](362.57465764,622.54787662){%
+  \footnotesize\entryfont
+  \textcolor{text-color}{\MaxHitDiceValue}%
+}
+
+\rput[cc](350.73265790,600.18398492){%
+  \LARGE\entryfont
+  \textcolor{text-color}{\RenderCurrentHitDice{\MaxHitDiceValue}}%
+}
 
 % MONEY
 \rput[cc](325.27479187,245.72826052){\Large \entryfont \textcolor{text-color}{\CPValue}}

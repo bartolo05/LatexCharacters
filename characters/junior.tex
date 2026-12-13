@@ -90,10 +90,11 @@
 \SetAlternateArmorClasses{14}{19}
 \Initiative{1}
 \Speed{30}
-\MaxHitPoints{9}
+\MaxHitPoints{18}
 
-\MaxHitDice{1d6}
-\CurrentHitDice{1d6}
+\MaxHitDice{2d6}
+\CurrentHitDice{}
+\EnableHitDiceTracker
 
 \CP{}
 \SP{}
@@ -118,7 +119,7 @@
 
 
 \Equipment{Quarterstaff; Scholar's Pack; oversized blue spellbook;
-	crystal bookmark (arcane focus, gift from Uncle Phil);
+	crystal bookmark (arcane focus, gift from Uncle Phill);
 	Sage gear: black ink, quill, small knife, letter from a deceased
 	scholar, common clothes, coin pouch.}
 
@@ -158,6 +159,11 @@
     \item \hyperlink{orc-relentless-endurance}{Relentless Endurance}~\UseBox.
         When reduced to 0 HP without being killed outright, drop to
         1 HP instead. Reset on a long rest.
+    \item \hyperlink{feature-wizardly-quill}{Wizardly Quill}.
+    \item \hyperlink{feature-awakened-spellbook}{Awakened Spellbook}
+        (fast ritual)~\UseBox.
+        Cast a wizard ritual in its normal casting time.
+        Reset on a long rest.
   \end{itemize}%
 }
 
@@ -189,7 +195,9 @@
 \SpellSaveDC{13}
 \SpellAttackBonus{+5}
 
-\FirstLevelSpellSlotsTotal{2}
+\EnableSpellSlotTracker
+
+\FirstLevelSpellSlotsTotal{3}
 \SecondLevelSpellSlotsTotal{}
 \ThirdLevelSpellSlotsTotal{}
 
@@ -207,23 +215,26 @@
 	
 	% SPELLCASTING PAGE
 	\pdfbookmark[0]{Spellcasting Sheet}{Spellcasting Sheet}
-\CantripSlotA{\hyperlink{spell-mage-hand}{Mage Hand}}
-\CantripSlotB{\hyperlink{spell-minor-illusion}{Minor Illusion}}
-\CantripSlotC{\hyperlink{spell-fire-bolt}{Fire Bolt}}
+    \CantripSlotA{\hyperlink{spell-fire-bolt}{Fire Bolt} (+5 / 1d10)}
+    \CantripSlotB{\hyperlink{spell-mage-hand}{Mage Hand}}
+    \CantripSlotC{\hyperlink{spell-minor-illusion}{Minor Illusion}}
 
-\FirstLevelSpellSlotA{\hyperlink{spell-mage-armor}{Mage Armor}}
-	\FirstLevelSpellSlotAPrepared{True}
-\FirstLevelSpellSlotB{\hyperlink{spell-shield}{Shield}}
-	\FirstLevelSpellSlotBPrepared{True}
-\FirstLevelSpellSlotC{\hyperlink{spell-magic-missile}{Magic Missile}}
-	\FirstLevelSpellSlotCPrepared{True}
-\FirstLevelSpellSlotD{\hyperlink{spell-silvery-barbs}{Silvery Barbs}}
-	\FirstLevelSpellSlotDPrepared{True}
-\FirstLevelSpellSlotE{\hyperlink{spell-detect-magic}{Detect Magic (R)}}
-\FirstLevelSpellSlotF{\hyperlink{spell-identify}{Identify (R)}}
-	\FirstLevelSpellSlotG{}
-	\FirstLevelSpellSlotGPrepared{False}
-	\FirstLevelSpellSlotH{}
+    \FirstLevelSpellSlotA{\hyperlink{spell-detect-magic}{Detect Magic (R)}}
+    \FirstLevelSpellSlotAPrepared{False}
+    \FirstLevelSpellSlotB{\hyperlink{spell-find-familiar}{Find Familiar (R, 10GP)}}
+    \FirstLevelSpellSlotBPrepared{False}
+    \FirstLevelSpellSlotC{\hyperlink{spell-identify}{Identify (R)}}
+    \FirstLevelSpellSlotCPrepared{False}
+    \FirstLevelSpellSlotD{\hyperlink{spell-mage-armor}{Mage Armor} (+3 AC)}
+    \FirstLevelSpellSlotDPrepared{True}
+    \FirstLevelSpellSlotE{\hyperlink{spell-magic-missile}{Magic Missile} (3 * d4+1)}
+    \FirstLevelSpellSlotEPrepared{True}
+    \FirstLevelSpellSlotF{\hyperlink{spell-shield}{Shield} (+5 AC)}
+    \FirstLevelSpellSlotFPrepared{True}
+    \FirstLevelSpellSlotG{\hyperlink{spell-silvery-barbs}{Silvery Barbs}}
+    \FirstLevelSpellSlotGPrepared{True}
+    \FirstLevelSpellSlotH{\hyperlink{spell-sleep}{Sleep} (5d8 HP, avg.\ 22.5)}
+    \FirstLevelSpellSlotHPrepared{True}
 	\FirstLevelSpellSlotI{}
 	\FirstLevelSpellSlotIPrepared{False}
 	\FirstLevelSpellSlotJ{}
@@ -329,23 +340,100 @@
 
 \begin{multicols}{2}
 \section*{Wizard Features}
+\noindent\textit{Source:
+  \href{https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes\#Wizard}
+    {Wizard} (2014 PHB).}\par
 
 \subsection*{\hypertarget{feature-arcane-recovery}{Arcane Recovery}}
-Once per day, when you finish a short rest, you can recover expended
-spell slots whose total levels add up to at most half your wizard
-level, rounded up. Each recovered slot must be 5th level or lower.
-At level 1, this recovers one 1st-level slot.
+You have learned to regain some of your magical energy by studying your spellbook. 
+Once per day when you finish a short rest, you can choose expended spell slots to recover. 
+The spell slots can have a combined level that is equal to or less than half your wizard level (rounded up), and none of the slots can be 6th level or higher.
 
 \subsection*{\hypertarget{feature-ritual-casting}{Ritual Casting}}
 You can cast a wizard spell as a ritual if that spell has the ritual tag and you have the spell in your spellbook. 
 You don't need to have the spell prepared.
+
+\subsection*{Order of Scribes}
+\noindent\textit{Source: \href{https://dnd5e.wikidot.com/wizard:order-of-scribes}
+  {Order of Scribes} (Tasha's Cauldron of Everything).}\par
+
+\par\smallskip
+\noindent\includegraphics[
+  width=\linewidth,
+  trim=0 19bp 0 19bp,
+  clip
+]{characters/images/Tasha quote.png}\par
+\smallskip
+
+\subsection*{\hypertarget{feature-wizardly-quill}{Wizardly Quill}}
+As a bonus action, you can conjure a Tiny quill in a free hand.
+It produces ink in a color of your choice. When you use it to copy
+a spell into your spellbook, copying takes 2 minutes per spell level
+and the usual copying cost still applies. As a bonus action, you can
+wave the quill over text you wrote with it within 5 ft.\ to erase it.
+The quill disappears if you create another one or die.
+
+\subsection*{\hypertarget{feature-awakened-spellbook}{Awakened Spellbook}}
+While holding your awakened spellbook, you can use it as an arcane
+focus for wizard spells. When you cast a wizard spell using a spell
+slot, you can replace its damage type with a type that appears in
+another spell in the book. That spell's level must match the level
+of the slot you spend.
+
+Once per long rest, while holding the book, you can cast a wizard
+spell as a ritual using its normal casting time, without the extra
+10 minutes.
+
+During a short rest, you can use your Wizardly Quill to transfer
+the book's consciousness and spells into a blank book or a magic
+spellbook you're attuned to. The spells vanish from the old book
+if it still exists.
 
 \section*{Spellbook and Arcane Focus}
 
 The oversized blue spellbook holds your wizard spells. The crystal
 bookmark, a gift from your uncle, serves as your arcane focus.
 
+\subsection*{Learning Spells of 1st Level and Higher}
+Each time you gain a wizard level, you can add two wizard spells
+of your choice to your spellbook. Each of these spells must be
+of a level for which you have spell slots, as shown on the Wizard
+table. On your adventures, you might find other spells that you
+can add to your spellbook.
+
+\subsection*{Copying a Spell into the Book}
+When you find a wizard spell of 1st level or higher, you can add
+it to your spellbook if it is of a spell level you can prepare
+and if you can spare the time to decipher and copy it.
+
+Copying a spell into your spellbook involves reproducing the
+basic form of the spell, then deciphering the unique system of
+notation used by the wizard who wrote it. You must practice the
+spell until you understand the sounds or gestures required, then
+transcribe it into your spellbook using your own notation.
+
+For each level of the spell, the process takes 2 hours and costs
+50 gp. The cost represents material components you expend as you
+experiment with the spell to master it, as well as the fine inks
+you need to record it. Once you have spent this time and money,
+you can prepare the spell just like your other spells.
+
+\medskip
+\noindent\textit{Order of Scribes.}
+With your \hyperlink{feature-wizardly-quill}{Wizardly Quill},
+copying takes 2 minutes per spell level and still costs 50 gp
+per spell level. Your two level-up spells are free.
 \section*{Cantrips}
+
+\begin{CharacterSpellCard}[Evocation]{spell-fire-bolt}{Fire Bolt}
+  {1 action, 120 ft., V/S, instantaneous.}
+
+Make a ranged spell attack against a creature or object. On a hit,
+deal 1d10 fire damage. A flammable object hit by the spell ignites
+if nobody is wearing or carrying it. Damage increases to 2d10 at
+level 5, 3d10 at level 11, and 4d10 at level 17.
+
+\end{CharacterSpellCard}
 
 \begin{CharacterSpellCard}[Conjuration]{spell-mage-hand}{Mage Hand}
   {1 action, 30 ft., V/S, 1 minute.}
@@ -370,58 +458,7 @@ appears faint to it.
 
 \end{CharacterSpellCard}
 
-\begin{CharacterSpellCard}[Evocation]{spell-fire-bolt}{Fire Bolt}
-  {1 action, 120 ft., V/S, instantaneous.}
-
-Make a ranged spell attack against a creature or object. On a hit,
-deal 1d10 fire damage. A flammable object hit by the spell ignites
-if nobody is wearing or carrying it. Damage increases to 2d10 at
-level 5, 3d10 at level 11, and 4d10 at level 17.
-
-\end{CharacterSpellCard}
-
 \section*{1st-Level Spells}
-
-\begin{CharacterSpellCard}[Abjuration]{spell-mage-armor}{Mage Armor}
-  {1 action, touch, V/S/M (cured leather), 8 hours.}
-
-Touch a willing unarmored creature. Its base AC becomes
-$13 + \text{Dexterity modifier}$, which gives you AC 14. The spell
-ends if the target puts on armor or if you dismiss it as an action.
-
-\end{CharacterSpellCard}
-
-\begin{CharacterSpellCard}[Abjuration]{spell-shield}{Shield}
-  {1 reaction, self, V/S, until the start of your next turn.}
-
-Cast when an attack hits you or when Magic Missile targets you.
-Gain +5 AC through the start of your next turn, including against
-the triggering attack, and take no damage from Magic Missile
-while Shield lasts.
-
-\end{CharacterSpellCard}
-
-\begin{CharacterSpellCard}[Evocation]{spell-magic-missile}{Magic Missile}
-  {1 action, 120 ft., V/S, instantaneous.}
-
-Create three darts. Each automatically deals $1\mathrm{d}4+1$
-force damage to a creature you can see within range. Assign the
-darts to one or several creatures. They strike simultaneously.
-Add one dart per slot level above 1st.
-
-\end{CharacterSpellCard}
-
-\begin{CharacterSpellCard}[Enchantment]{spell-silvery-barbs}{Silvery Barbs}
-  {1 reaction, 60 ft., V, instantaneous.}
-
-When a creature you can see within range succeeds on an attack,
-check, or saving throw, force it to reroll the d20 and take the
-lower result. You can then pick another creature you can see within
-range, including yourself. It gains advantage on its next attack,
-check, or save within 1 minute. A creature can benefit from only
-one casting of this spell at a time.
-
-\end{CharacterSpellCard}
 
 \begin{CharacterSpellCard}[Divination]{spell-detect-magic}{Detect Magic}
   {1 action or ritual, self, V/S, concentration up to 10 minutes.}
@@ -431,6 +468,30 @@ an action to see an aura around a visible magical creature or
 object and learn its school of magic, if any. The spell is blocked
 by 1 ft.\ of stone, 1 in.\ of common metal, a thin sheet of lead,
 or 3 ft.\ of wood or dirt.
+
+\end{CharacterSpellCard}
+
+\begin{CharacterSpellCard}[Conjuration]{spell-find-familiar}{Find Familiar}
+  {1 hour or ritual, 10 ft., V/S/M (10 gp of charcoal, incense,
+   and herbs burned in a brass brazier), instantaneous.}
+
+Summon a spirit in an unoccupied space within range. Junior's familiar
+is \hyperlink{familiar-tua}{Tua}, a fey spirit in hawk form. She obeys
+his commands, rolls her own initiative, and takes her own turn.
+She can take actions such as Help, but cannot attack.
+
+Within 100 ft., Junior can communicate with her telepathically.
+As an action, he can see and hear through her senses until the start
+of his next turn, gaining any special senses she has while becoming
+blind and deaf to his own surroundings. She can also use her reaction
+to deliver a touch spell he casts while she is within 100 ft.
+If it requires an attack roll, use Junior's spell attack modifier.
+
+As an action, Junior can dismiss her temporarily or permanently.
+While she is temporarily dismissed, he can use an action to bring her
+back in an unoccupied space within 30 ft. At 0 HP, she disappears
+and returns when he casts the spell again. Junior can have only one
+familiar. Recasting while she is present lets him change her form.
 
 \end{CharacterSpellCard}
 
@@ -446,14 +507,75 @@ creature instead, learn what spells are affecting it.
 
 \end{CharacterSpellCard}
 
+\begin{CharacterSpellCard}[Abjuration]{spell-mage-armor}{Mage Armor}
+  {1 action, touch, V/S/M (cured leather), 8 hours.}
+
+Touch a willing unarmored creature. Its base AC becomes
+$13 + \text{Dexterity modifier}$, which gives you AC 14. The spell
+ends if the target puts on armor or if you dismiss it as an action.
+
+\end{CharacterSpellCard}
+
+\begin{CharacterSpellCard}[Evocation]{spell-magic-missile}{Magic Missile}
+  {1 action, 120 ft., V/S, instantaneous.}
+
+Create three darts. Each automatically deals $1\mathrm{d}4+1$
+force damage to a creature you can see within range. Assign the
+darts to one or several creatures. They strike simultaneously.
+Add one dart per slot level above 1st.
+
+\end{CharacterSpellCard}
+
+\begin{CharacterSpellCard}[Abjuration]{spell-shield}{Shield}
+  {1 reaction, self, V/S, until the start of your next turn.}
+
+Cast when an attack hits you or when Magic Missile targets you.
+Gain +5 AC through the start of your next turn, including against
+the triggering attack, and take no damage from Magic Missile
+while Shield lasts.
+
+\end{CharacterSpellCard}
+
+\begin{CharacterSpellCard}[Enchantment]{spell-silvery-barbs}{Silvery Barbs}
+  {1 reaction, 60 ft., V, instantaneous.}
+
+When a creature you can see within range succeeds on an attack,
+check, or saving throw, force it to reroll the d20 and take the
+lower result. You can then pick another creature you can see within
+range, including yourself. It gains advantage on its next attack,
+check, or save within 1 minute. A creature can benefit from only
+one casting of this spell at a time.
+
+\end{CharacterSpellCard}
+
+\begin{CharacterSpellCard}[Enchantment]{spell-sleep}{Sleep}
+  {1 action, 90 ft.\ (20-ft.\ radius), V/S/M (fine sand, rose
+   petals, or a cricket), 1 minute.}
+
+Roll $5\mathrm{d}8$ to determine the HP pool. Starting with the
+creature with the lowest current HP within 20 ft.\ of a point you
+choose in range, put each creature to sleep if its current HP fits
+in the remaining pool, then subtract that HP. Ignore unconscious
+creatures, undead, and creatures immune to being charmed. Allies
+can be affected.
+
+A sleeper wakes when the spell ends, when it takes damage, or when
+someone uses an action to shake or slap it awake. Add
+$2\mathrm{d}8$ per slot level above 1st.
+
+\end{CharacterSpellCard}
+
 \section*{Sage Feature}
+\noindent\textit{Source:
+  \href{https://www.dndbeyond.com/sources/dnd/basic-rules-2014/personality-and-background\#Sage}{Sage background} (2014 PHB).}\par
 
 \subsection*{\hypertarget{feature-researcher}{Researcher}}
 When you don't know a piece of lore, you often know where to look
 or whom to ask. Some information may be hard to reach or lost.
 
 \section*{Orc Traits}
-\emph{Mordenkainen Presents: Monsters of the Multiverse}
+\noindent\textit{Source: \href{https://dnd5e.wikidot.com/lineage:orc-mpmm}
+  {Orc traits} (Mordenkainen Presents: Monsters of the Multiverse).}\par
 
 \subsection*{\hypertarget{orc-darkvision}{Darkvision}}
 Within 60 ft., dim light looks bright and darkness looks dim.
@@ -583,6 +705,63 @@ close to his chest. It serves as his spellbook and holds nearly
 everything he has managed to learn about the wider world. He records
 spells, bits of history, accounts of faraway places, and stories told
 by his father and uncles. His uncle's crystal bookmark keeps his place.
+
+\par\medskip
+\noindent\hypertarget{familiar-tua}{}%
+\begin{DndMonster}[width=\linewidth]{Tua}
+  \DndMonsterType{Tiny fey (hawk form), Junior's familiar}
+
+  \DndMonsterBasics[
+    armor-class = {13},
+    hit-points  = {1 ($1\mathrm{d}4-1$)},
+    speed       = {10 ft., fly 60 ft.},
+  ]
+
+  \DndMonsterAbilityScores[
+    str = 5,
+    dex = 16,
+    con = 8,
+    int = 2,
+    wis = 14,
+    cha = 6,
+  ]
+
+  \DndMonsterDetails[
+    skills   = {Perception +4},
+    senses   = {passive Perception 14},
+    languages = {---},
+    proficiency-bonus = {+2},
+  ]
+
+  \DndMonsterAction{Keen Sight}
+  Tua has advantage on Wisdom (Perception) checks that rely on sight.
+
+  \DndMonsterAction{Familiar Bond}
+  Tua rolls her own initiative (+3). She can take the Help action
+  and can use her reaction to deliver Junior's touch spells. She
+  cannot attack. See \hyperlink{spell-find-familiar}{Find Familiar}.
+\end{DndMonster}
+
+\par\medskip
+{\centering
+  \includegraphics[
+    width=\linewidth,
+    height=0.32\textheight,
+    keepaspectratio
+  ]{characters/images/Tua.png}\par
+  \small\itshape Tua, sketched in Junior's blue spellbook.\par
+}
+\medskip
+
+\smallskip
+Junior drew the original hawk while watching her outside the
+shaman's hut. The shaman saw him lower his book rather than
+startle her, and decided to teach him magic. Junior later finished
+the sketch with a quill cut from one of the hawk's fallen feathers.
+
+When Junior calls Tua forth, she steps out of the drawing and
+leaves an empty branch on the page. When he dismisses her, she
+settles back into the ink, often in a different pose.
 
 \section*{The Rite of Passage}
 
