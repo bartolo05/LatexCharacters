@@ -9,6 +9,9 @@
 
 % TOTAL SPELL SLOTS
 
+
+
+
 % CANTRIPS
 % KNOWN SPELLS
 \rput[l](63.17786559,813.86037952){\footnotesize \entryfont \textcolor{text-color}{\CantripSlotAValue}}
@@ -27,8 +30,13 @@
 % TOTAL SLOTS
 \rput[cc](91.03045507,556.85545107){\LARGE \entryfont \textcolor{primary-indicator-color}{\FirstLevelSpellSlotsTotalValue}}
 
-% EXPENDED SLOTS
-\rput[cc](201.03045507,563.85545107){\LARGE \entryfont \textcolor{primary-indicator-color}{\FirstLevelSpellSlotsExpendedValue}}
+% LEVEL 1 — EXPENDED SLOTS
+\rput[cc](201.03045507,558.85545107){%
+  \LARGE\entryfont
+  \textcolor{primary-indicator-color}{%
+    \RenderExpendedSpellSlots
+      {\FirstLevelSpellSlotsTotalValue}{\FirstLevelSpellSlotsExpendedValue}}%
+}
 
 % KNOWN SPELLS
 \rput[l](63.17786559,526.122385345){\footnotesize \entryfont \textcolor{text-color}{\FirstLevelSpellSlotAValue}}
@@ -60,11 +68,15 @@
 
 % LEVEL 2
 % TOTAL SLOTS
-\rput[cc](343.03044877,847.49771214){\LARGE \entryfont \textcolor{primary-indicator-color}{\SecondLevelSpellSlotsTotalValue}}
+\rput[cc](343.03044877,839.49771214){\LARGE \entryfont \textcolor{primary-indicator-color}{\SecondLevelSpellSlotsTotalValue}}
 
-% EXPENDED SLOTS
-\rput[cc](453.03044877,847.49771214){\LARGE \entryfont \textcolor{primary-indicator-color}{\SecondLevelSpellSlotsExpendedValue}}
-
+% LEVEL 2 — EXPENDED SLOTS
+\rput[cc](453.03044877,841.49771214){%
+  \LARGE\entryfont
+  \textcolor{primary-indicator-color}{%
+    \RenderExpendedSpellSlots
+      {\SecondLevelSpellSlotsTotalValue}{\SecondLevelSpellSlotsExpendedValue}}%
+}
 % KNOWN SPELLS
 \rput[l](315.17785929,812.43171302){\footnotesize \entryfont \textcolor{text-color}{\SecondLevelSpellSlotAValue}}
 \rput[l](315.17785929,793.76504682){\footnotesize \entryfont \textcolor{text-color}{\SecondLevelSpellSlotBValue}}
@@ -88,10 +100,15 @@
 
 % LEVEL 3
 % TOTAL SLOTS
-\rput[cc](343.03044877,431.71745300){\LARGE \entryfont \textcolor{primary-indicator-color}{\ThirdLevelSpellSlotsTotalValue}}
+\rput[cc](343.03044877,424.71745300){\LARGE \entryfont \textcolor{primary-indicator-color}{\ThirdLevelSpellSlotsTotalValue}}
 
-% EXPENDED SLOTS
-\rput[cc](453.03044877,431.71745300){\LARGE \entryfont \textcolor{primary-indicator-color}{\ThirdLevelSpellSlotsExpendedValue}}
+% LEVEL 3 — EXPENDED SLOTS
+\rput[cc](453.03044877,426.71745300){%
+  \LARGE\entryfont
+  \textcolor{primary-indicator-color}{%
+    \RenderExpendedSpellSlots
+      {\ThirdLevelSpellSlotsTotalValue}{\ThirdLevelSpellSlotsExpendedValue}}%
+}
 
 % KNOWN SPELLS
 \rput[l](315.17785929,396.651053875){\footnotesize \entryfont \textcolor{text-color}{\ThirdLevelSpellSlotAValue}}
@@ -118,8 +135,13 @@
 % TOTAL SLOTS
 \rput[cc](592.53044253,847.49771214){\LARGE \entryfont \textcolor{primary-indicator-color}{\FourthLevelSpellSlotsTotalValue}}
 
-% EXPENDED SLOTS
-\rput[cc](702.53044253,847.49771214){\LARGE \entryfont \textcolor{primary-indicator-color}{\FourthLevelSpellSlotsExpendedValue}}
+% LEVEL 4 — EXPENDED SLOTS
+\rput[cc](702.53044253,847.49771214){%
+  \LARGE\entryfont
+  \textcolor{primary-indicator-color}{%
+    \RenderExpendedSpellSlots
+      {\FourthLevelSpellSlotsTotalValue}{\FourthLevelSpellSlotsExpendedValue}}%
+}
 
 % KNOWN SPELLS
 \rput[l](564.67785305,812.43171302){\footnotesize \entryfont \textcolor{text-color}{\FourthLevelSpellSlotAValue}}
@@ -146,8 +168,13 @@
 % TOTAL SLOTS
 \rput[cc](592.53044253,431.16145114){\LARGE \entryfont \textcolor{primary-indicator-color}{\FifthLevelSpellSlotsTotalValue}}
 
-% EXPENDED SLOTS
-\rput[cc](702.53044253,431.16145114){\LARGE \entryfont \textcolor{primary-indicator-color}{\FifthLevelSpellSlotsExpendedValue}}
+% LEVEL 5 — EXPENDED SLOTS
+\rput[cc](702.53044253,431.16145114){%
+  \LARGE\entryfont
+  \textcolor{primary-indicator-color}{%
+    \RenderExpendedSpellSlots
+      {\FifthLevelSpellSlotsTotalValue}{\FifthLevelSpellSlotsExpendedValue}}%
+}
 
 % KNOWN SPELLS
 \rput[l](564.67785305,396.09505201){\footnotesize \entryfont \textcolor{text-color}{\FifthLevelSpellSlotAValue}}
@@ -169,3 +196,5 @@
 \rput[l](564.67785305,97.42839281){\footnotesize \entryfont \textcolor{text-color}{\FifthLevelSpellSlotQValue}}
 \rput[l](564.67785305,78.76172661){\footnotesize \entryfont \textcolor{text-color}{\FifthLevelSpellSlotRValue}}
 \rput[l](564.67785305,60.09506041){\footnotesize \entryfont \textcolor{text-color}{\FifthLevelSpellSlotSValue}}
+
+
